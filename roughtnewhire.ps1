@@ -20,7 +20,7 @@ $CSVPath = "C:\Automation\Input\NewHires.csv"
 
 # Load new hires from CSV  
 try { $NewHires = Import-Csv -Path $CSVPath -ErrorAction Stop Write-Host "✅ Loaded $($NewHires.Count) new hire records" }
-catch { throw "❌ Failed to load CSV: $_"} 
+catch { throw "Failed to load CSV: $_"} 
 
 # Validate CSV data
 foreach ($user in $NewHires)
@@ -73,4 +73,5 @@ if (-not (Get-MsolUser -UserPrincipalName $UPN).Licenses)
 {
   throw "License assignment failed for $UPN" 
 }
-Write-Host "✅ License assigned for $UPN"
+Write-Host "License assigned for $UPN"
+
